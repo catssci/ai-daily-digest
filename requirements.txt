@@ -1,0 +1,6 @@
+feedparser
+requests
+google-genai
+pyyaml
+python-dotenv
+langgraph

@@ -1,0 +1,319 @@
+collection:
+  hours: 24               # HN / arXiv 수집 기준 (최근 N시간)
+  rss_hours: 120          # RSS 수집 기준 (5일 — seen_retention 7일과 겹침 완화)
+  max_articles_per_source: 20
+  feed_timeout: 10        # RSS 피드 HTTP fetch 타임아웃 (초)
+  rss_max_workers: 8      # RSS 피드 병렬 수집 스레드 수
+
+rss_feeds:
+  # ── 주요 AI 기업 공식 블로그 (high) ──────────────────────────
+  - name: "OpenAI Blog"
+    url: "https://openai.com/news/rss.xml"
+    priority: high
+  - name: "Google AI Blog"
+    url: "https://blog.google/innovation-and-ai/technology/ai/rss/"
+    priority: high
+  # Anthropic Blog — RSS 미제공 (2026-03 확인), HN/Reddit에서 커버
+  # - name: "Anthropic Blog"
+  #   url: ""
+  #   priority: high
+  - name: "Meta Engineering"
+    url: "https://engineering.fb.com/feed/"
+    priority: high
+  - name: "DeepMind Blog"
+    url: "https://deepmind.google/blog/rss.xml"
+    priority: high
+
+  # ── 영향력 있는 개인/커뮤니티 블로그 (high/medium) ──────────
+  - name: "Simon Willison"
+    url: "https://simonwillison.net/atom/everything/"
+    priority: high
+  - name: "Lilian Weng"
+    url: "https://lilianweng.github.io/index.xml"
+    priority: medium
+  - name: "Chip Huyen"
+    url: "https://huyenchip.com/feed.xml"
+    priority: medium
+  - name: "Ahead of AI"
+    url: "https://magazine.sebastianraschka.com/feed"
+    priority: medium
+
+  # ── 프레임워크/플랫폼 블로그 (medium) ──────────────────────
+  - name: "Hugging Face Blog"
+    url: "https://huggingface.co/blog/feed.xml"
+    priority: medium
+  - name: "LangChain Blog"
+    url: "https://blog.langchain.dev/rss/"
+    priority: medium
+  - name: "The Gradient"
+    url: "https://thegradient.pub/rss/"
+    priority: medium
+  - name: "Microsoft AI Blog"
+    url: "https://blogs.microsoft.com/ai/feed/"
+    priority: medium
+  # The Batch (Andrew Ng) — RSS 404 (2026-03 확인)
+  # - name: "The Batch (Andrew Ng)"
+  #   url: ""
+  #   priority: medium
+
+  # ── 추가 AI 기업 블로그 (high/medium) ────────────────────────
+  # Mistral AI Blog — RSS 미제공 (2026-03 확인), HN에서 커버
+  # - name: "Mistral AI Blog"
+  #   url: ""
+  #   priority: high
+  - name: "Cohere Blog"
+    url: "https://cohere.com/blog/rss.xml"
+    priority: medium
+  # xAI Blog — 403 차단 (2026-03 확인)
+  # - name: "xAI Blog"
+  #   url: ""
+  #   priority: medium
+  # Stability AI Blog — RSS 미제공 (2026-03 확인)
+  # - name: "Stability AI Blog"
+  #   url: ""
+  #   priority: medium
+
+  # ── AI 전문 뉴스/미디어 (medium) ────────────────────────────
+  - name: "TechCrunch AI"
+    url: "https://techcrunch.com/category/artificial-intelligence/feed/"
+    priority: medium
+  - name: "VentureBeat AI"
+    url: "https://venturebeat.com/category/ai/feed/"
+    priority: medium
+  - name: "MIT Technology Review AI"
+    url: "https://www.technologyreview.com/topic/artificial-intelligence/feed"
+    priority: medium
+  - name: "The Verge AI"
+    url: "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml"
+    priority: low
+  - name: "Ars Technica AI"
+    url: "https://feeds.arstechnica.com/arstechnica/technology-lab"
+    priority: low
+
+  # ── 추가 개인 블로그 (medium) ────────────────────────────────
+  - name: "Jay Alammar"
+    url: "https://jalammar.github.io/feed.xml"
+    priority: medium
+  - name: "Eugene Yan"
+    url: "https://eugeneyan.com/rss/"
+    priority: medium
+  - name: "Hamel Husain"
+    url: "https://hamel.dev/index.xml"
+    priority: medium
+
+  # ── 오픈소스 릴리즈 (GitHub Releases Atom) ─────────────────
+  - name: "Transformers Releases"
+    url: "https://github.com/huggingface/transformers/releases.atom"
+    priority: medium
+  - name: "vLLM Releases"
+    url: "https://github.com/vllm-project/vllm/releases.atom"
+    priority: medium
+  - name: "LangChain Releases"
+    url: "https://github.com/langchain-ai/langchain/releases.atom"
+    priority: medium
+  - name: "Ollama Releases"
+    url: "https://github.com/ollama/ollama/releases.atom"
+    priority: medium
+  - name: "llama.cpp Releases"
+    url: "https://github.com/ggml-org/llama.cpp/releases.atom"
+    priority: medium
+  - name: "SGLang Releases"
+    url: "https://github.com/sgl-project/sglang/releases.atom"
+    priority: medium
+  - name: "LiteLLM Releases"
+    url: "https://github.com/BerriAI/litellm/releases.atom"
+    priority: medium
+  - name: "CrewAI Releases"
+    url: "https://github.com/crewAIInc/crewAI/releases.atom"
+    priority: medium
+  - name: "AutoGen Releases"
+    url: "https://github.com/microsoft/autogen/releases.atom"
+    priority: medium
+  - name: "Dify Releases"
+    url: "https://github.com/langgenius/dify/releases.atom"
+    priority: medium
+  - name: "Open WebUI Releases"
+    url: "https://github.com/open-webui/open-webui/releases.atom"
+    priority: medium
+
+  # ── 일반/튜토리얼 (low) ────────────────────────────────────
+  - name: "Towards Data Science"
+    url: "https://towardsdatascience.com/feed"
+    priority: low
+
+hacker_news:
+  enabled: true
+  keywords:
+    # 모델/기업
+    - "LLM"
+    - "GPT"
+    - "Claude"
+    - "Gemini"
+    - "OpenAI"
+    - "Anthropic"
+    - "Llama"
+    # 기술/패턴
+    - "AI agent"
+    - "RAG"
+    - "langchain"
+    - "transformer"
+    - "fine-tuning"
+    - "embedding"
+    - "multimodal"
+    - "RLHF"
+    - "MCP"
+    - "AI coding"
+    # 추가 모델/기업
+    - "Mistral"
+    - "Cohere"
+    - "xAI"
+    - "Grok"
+    - "Stability"
+    # 기술/패턴 (추가)
+    - "diffusion"
+    - "vision model"
+    - "function calling"
+    - "tool use"
+    - "text-to-image"
+    - "code generation"
+    # 오픈소스/커뮤니티
+    - "open source AI"
+    # 안전/규제
+    - "AI safety"
+    - "AI regulation"
+  min_score: 20             # 10→20: 노이즈 감소
+  limit: 50                 # 30→50: 키워드 증가에 맞춰 확대
+  timeout: 10               # HN API HTTP 타임아웃 (초)
+
+reddit:
+  enabled: true
+  subreddits:
+    - name: "MachineLearning"
+      priority: medium
+    - name: "LocalLLaMA"
+      priority: medium
+    - name: "artificial"
+      priority: low
+    - name: "ChatGPT"
+      priority: low
+    - name: "StableDiffusion"
+      priority: low
+  min_score: 50             # Reddit은 점수 스케일이 크므로 높게 설정
+  limit: 20                 # 서브레딧당 수집 상한
+  timeout: 10               # HTTP 타임아웃 (초)
+
+arxiv:
+  enabled: true
+  categories:
+    - "cs.AI"
+    - "cs.CL"
+    - "cs.LG"
+    - "cs.IR"              # 정보 검색 — RAG 관련 논문
+    - "cs.SE"              # 소프트웨어 공학 — LLM 코드 생성 연구
+    - "cs.CV"              # 컴퓨터 비전 — 멀티모달/이미지 생성 연구
+  max_per_category: 7       # 10→7: arXiv 소스 정규화와 함께 비중 축소
+  timeout: 15               # arXiv API HTTP 타임아웃 (초)
+
+filtering:
+  relevance_threshold: 0.6
+  max_articles: 25          # 18→25: 소스 대폭 확장에 맞춰 증가
+  pre_filter_limit: 120     # 80→120: 피드 추가에 맞춰 후보군 확대
+  source_cap: 4             # 3→4: arXiv 정규화 후 여유분 확보
+  priority_weights:         # pre-filter / sort 점수 가중치
+    high: 1.0
+    medium: 0.7
+    low: 0.4
+  hn_score_max: 500         # HN 점수 정규화 기준 (이 점수 = 1.0)
+  recency_window_hours: 168 # 최신성 감쇠 기준 (이 시간 이후 = 0.0)
+
+summarization:
+  language: "korean"
+  max_summary_length: 300
+  include_key_points: true
+  min_content_length: 80    # 이 미만이면 내용 부족으로 간주 (제목 기반 추론)
+
+output:
+  directory: "digests"
+  filename_format: "{date}.md"
+  json_filename_format: "{date}.json"
+
+gemini:
+  model: "gemini-2.5-flash"       # 기본 모델 (개별 지정 없는 Agent용)
+  temperature: 0.3
+  max_retries: 3
+  retry_delay: 2.0                      # API 재시도 대기 시간 (초)
+  max_workers: 5
+  # ── Agent별 모델 매칭 ──────────────────────────────────────
+  # 비용: flash-lite $0.10/$0.40  |  3-flash $0.50/$3.00  |  2.5-pro $1.25/$10.00
+  models:
+    filter: "gemini-2.5-flash-lite"     # 80+회 대량 호출, 단순 점수 분류 → 최저 비용
+    summarizer: "gemini-2.5-pro"         # 25회, 구조화 JSON 생성 → 품질 최우선
+    synthesis: "gemini-2.5-pro"          # 1회, 전체 기사 관통 분석 → 품질 최우선
+    trend: "gemini-2.5-pro"              # 1회, 패턴 감지 → 품질 최우선
+    quality_gate: "gemini-2.5-flash-lite" # 25회, 일관성 체크 → 빠르고 저렴
+    deep_dive: "gemini-2.5-pro"          # 최대 3회, 긴 원문 심층분석 → 품질 최우선
+    verification: "gemini-2.5-flash-lite" # 그룹 수만큼, 사실 대조 → 저렴
+    analyst: "gemini-2.5-pro"            # 1회, 다관점 배치 → 품질 최우선
+    qa: "gemini-2.5-pro"                 # 실시간 대화 → 품질 최우선
+
+content_fetcher:
+  min_summary_length: 150   # 이 길이 미만이면 원문 fetch 시도
+  max_content_length: 2000  # 추출 본문 최대 길이
+  timeout: 8                # 원문 fetch HTTP 타임아웃 (초)
+
+publishers:
+  seen_file: "digests/.seen_urls.json"
+  seen_retention_days: 7    # seen 기록 보존 기간 (일)
+
+phase1:
+  enabled: true
+  synthesis_enabled: true   # CrossArticleSynthesisAgent (Big Picture)
+  trend_enabled: true       # TrendDetectionAgent (이번 주 트렌드)
+  trend_days: 7             # 트렌드 감지에 사용할 과거 digest 일수
+  delta_enabled: true       # DeltaAnalyzer (어제 대비 변화)
+
+quality_gate:
+  enabled: true
+  consistency_threshold: 0.5    # 이 미만이면 재시도 또는 원문 폴백
+  max_workers: 5
+
+deep_dive:
+  enabled: true
+  max_per_day: 3              # 하루 최대 Deep Dive 분석 기사 수
+  max_workers: 2              # 심층 분석 병렬 스레드 (API 집중적이므로 적게)
+  min_content_length: 200     # 이 미만이면 원문 fetch 시도
+
+verification:
+  enabled: true
+  similarity_threshold: 0.6   # 제목 유사도 기준 (이상이면 같은 사건으로 판단)
+
+trend_memory:
+  enabled: true
+  data_path: "data/trends.json"
+  short_window_days: 7        # 단기 트렌드 윈도우
+  long_window_days: 30        # 장기 트렌드 윈도우
+  ema_alpha: 0.3              # EMA 모멘텀 스코어링 평활 계수
+
+analyst_team:
+  enabled: true
+  personas:                   # 활성화할 전문가 페르소나
+    - "tech"
+    - "business"
+    - "research"
+
+adaptive_collection:
+  enabled: true
+  min_pass_rate: 0.1          # 이 미만이면 피드 비활성화 제안
+  evaluation_days: 30         # 피드 품질 평가 기간
+
+personalization:
+  enabled: true
+  profile_path: "user_profile.yaml"
+
+qa:
+  enabled: true
+  max_context_articles: 20    # Q&A 컨텍스트에 포함할 최대 기사 수
+  max_history: 10             # 대화 이력 보존 수
+
+notifier:
+  webhook_url: ""           # Slack/Discord 웹훅 URL (빈 값이면 비활성화)

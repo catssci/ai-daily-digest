@@ -1,0 +1,33 @@
+# 환경변수 / 인증
+.env
+*.json.key
+*-service-account.json
+
+# Python
+__pycache__/
+*.pyc
+*.egg-info
+.venv/
+
+# IDE
+.DS_Store
+.idea/
+.vscode/
+
+# 런타임 데이터 (git에 올리면 안 되는 것)
+logs/
+raw/
+data/
+user_profile.yaml
+digests/.cache/
+digests/.seen_urls.json
+digests/collection_health.json
+
+# 개인 문서 / 계획
+docs/
+plans/
+
+# Claude Code
+.claude/
+CLAUDE.md
+**/CLAUDE.md
